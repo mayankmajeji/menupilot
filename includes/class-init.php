@@ -380,7 +380,9 @@ class Init {
 	public function add_admin_menu(): void {
 		// Main menu page (Settings).
 		// Use base64-encoded SVG favicon for menu icon.
-		$svg_file  = file_get_contents( MENUPILOT_PLUGIN_DIR . 'assets/images/favicon.svg' );
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local plugin asset, not a remote URL; wp_remote_get() is not applicable.
+		$svg_file = file_get_contents( MENUPILOT_PLUGIN_DIR . 'assets/images/favicon.svg' );
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Encoding an SVG for a data: URI menu icon, not code obfuscation.
 		$menu_icon = 'data:image/svg+xml;base64,' . base64_encode( false !== $svg_file ? $svg_file : '' );
 		add_menu_page(
 			__( 'MenuPilot', 'menupilot' ),

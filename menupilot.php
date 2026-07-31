@@ -3,11 +3,11 @@
  * Plugin Name: MenuPilot – Preview-First Menu Import & Export
  * Plugin URI: https://github.com/mayankmajeji/menupilot
  * Description: Safely import and export WordPress navigation menus with a preview-first workflow. Review and map menus before importing.
- * Version: 1.0.20
+ * Version: 1.1.0
  * Author: Mayank Majeji
  * Author URI:
  * Requires at least: 5.8
- * Tested up to: 6.9
+ * Tested up to: 7.0
  * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,7 +25,7 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 // Plugin version.
-define( 'MENUPILOT_VERSION', '1.0.20' );
+define( 'MENUPILOT_VERSION', '1.1.0' );
 define( 'MENUPILOT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MENUPILOT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'MENUPILOT_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );

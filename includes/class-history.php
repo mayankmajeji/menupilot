@@ -164,7 +164,7 @@ class History {
 	 * @param array<int,int>      $item_map    Item ID mapping.
 	 * @return void
 	 */
-	public static function on_import_complete( int $menu_id, array $import_data, array $item_map ): void {
+	public static function on_import_complete( int $menu_id, array $import_data, array $item_map ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- $item_map must stay to match the menupilot_after_import action's registered argument count.
 		$menu_name = '';
 		if ( isset( $import_data['menu']['name'] ) ) {
 			$menu_name = (string) $import_data['menu']['name'];

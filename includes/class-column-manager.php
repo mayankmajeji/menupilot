@@ -12,6 +12,10 @@ declare(strict_types=1);
 
 namespace MenuPilot;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Column Manager class
  */

@@ -64,7 +64,7 @@ class Tools_Page {
 					__( 'Security check failed. Please try again.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Process file upload.
@@ -75,11 +75,11 @@ class Tools_Page {
 					__( 'No file uploaded.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Validate and sanitize file upload.
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_FILES is validated and sanitized below
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_FILES is validated and sanitized below
 			$file = $_FILES['import_file'];
 
 			// Validate file upload error.
@@ -90,7 +90,7 @@ class Tools_Page {
 					__( 'File upload error occurred.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Validate file was actually uploaded.
@@ -101,7 +101,7 @@ class Tools_Page {
 					__( 'Invalid file upload.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Sanitize file path.
@@ -116,10 +116,11 @@ class Tools_Page {
 					__( 'Invalid file type. Please upload a JSON file.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Read file content.
+			// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading an already-validated local upload tmp file, not a remote URL.
 			$file_content = file_get_contents( $file_tmp_name );
 			if ( false === $file_content ) {
 				add_settings_error(
@@ -128,7 +129,7 @@ class Tools_Page {
 					__( 'Failed to read uploaded file.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			$import_data = json_decode( $file_content, true );
@@ -139,13 +140,15 @@ class Tools_Page {
 					__( 'Invalid settings file format.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Import settings.
 			$settings = $import_data['settings'];
 			if ( is_array( $settings ) ) {
-				update_option( 'menupilot_settings', $settings );
+				require_once MENUPILOT_PLUGIN_DIR . 'includes/class-settings.php';
+				$settings_handler = new \MenuPilot\Settings();
+				update_option( 'menupilot_settings', $settings_handler->sanitize_settings( $settings ) );
 				add_settings_error(
 					'menupilot_tools',
 					'import_success',
@@ -160,6 +163,8 @@ class Tools_Page {
 					'error'
 				);
 			}
+
+			$this->redirect_after_processing();
 		}
 
 		// Process reset settings.
@@ -172,7 +177,7 @@ class Tools_Page {
 					__( 'Security check failed. Please try again.', 'menupilot' ),
 					'error'
 				);
-				return;
+				$this->redirect_after_processing();
 			}
 
 			// Reset to defaults.
@@ -187,7 +192,34 @@ class Tools_Page {
 				__( 'All settings have been reset to their default values.', 'menupilot' ),
 				'success'
 			);
+
+			$this->redirect_after_processing();
 		}
+	}
+
+	/**
+	 * Persist settings errors across a redirect and send the user back to the
+	 * Tools page, preventing form resubmission when the page is refreshed.
+	 *
+	 * @return void
+	 */
+	private function redirect_after_processing(): void {
+		set_transient( 'settings_errors', get_settings_errors(), 30 );
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only navigation parameter, not itself a form submission.
+		$current_tab = isset( $_GET['tools_tab'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['tools_tab'] ) ) : 'import';
+
+		$redirect_url = add_query_arg(
+			array(
+				'page'             => 'menupilot-tools',
+				'tools_tab'        => $current_tab,
+				'settings-updated' => 'true',
+			),
+			admin_url( 'admin.php' )
+		);
+
+		wp_safe_redirect( $redirect_url );
+		exit;
 	}
 
 	/**
@@ -239,7 +271,7 @@ class Tools_Page {
 							$icon_path = MENUPILOT_PLUGIN_DIR . 'includes/admin/templates/icons/' . $icon_partial;
 							?>
 							<a class="mp-vtab <?php echo $current_tab === $tab_id ? 'is-active' : ''; ?>"
-								href="<?php echo esc_url( admin_url( 'admin.php?page=menupilot-tools&tools_tab=' . urlencode( $tab_id ) ) ); ?>">
+								href="<?php echo esc_url( admin_url( 'admin.php?page=menupilot-tools&tools_tab=' . rawurlencode( $tab_id ) ) ); ?>">
 								<span class="mp-vtab-icon">
 									<?php
 									if ( file_exists( $icon_path ) ) {

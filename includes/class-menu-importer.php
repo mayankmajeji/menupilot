@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace MenuPilot;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Menu_Importer
  *
@@ -218,12 +222,12 @@ class Menu_Importer {
 	 * @return int|false New menu item ID on success, false on failure.
 	 */
 	private function create_menu_item( int $menu_id, array $item, int $parent_id = 0 ) {
-		$type      = isset( $item['type'] ) ? $item['type'] : 'custom';
-		$object    = isset( $item['object'] ) ? $item['object'] : '';
+		$type      = isset( $item['type'] ) ? sanitize_key( $item['type'] ) : 'custom';
+		$object    = isset( $item['object'] ) ? sanitize_key( $item['object'] ) : '';
 		$object_id = isset( $item['object_id'] ) ? (int) $item['object_id'] : 0;
-		$title     = isset( $item['title'] ) ? $item['title'] : '';
-		$url       = isset( $item['url'] ) ? $item['url'] : '';
-		$slug      = isset( $item['slug'] ) ? $item['slug'] : '';
+		$title     = isset( $item['title'] ) ? sanitize_text_field( $item['title'] ) : '';
+		$url       = isset( $item['url'] ) ? esc_url_raw( $item['url'] ) : '';
+		$slug      = isset( $item['slug'] ) ? sanitize_title( $item['slug'] ) : '';
 
 		// Check if user provided custom mapping.
 		if ( isset( $item['custom_mapping'] ) && is_array( $item['custom_mapping'] ) ) {
@@ -286,19 +290,19 @@ class Menu_Importer {
 		$meta = isset( $item['meta'] ) && is_array( $item['meta'] ) ? $item['meta'] : array();
 
 		if ( isset( $meta['target'] ) && ! empty( $meta['target'] ) ) {
-			$item_data['menu-item-target'] = $meta['target'];
+			$item_data['menu-item-target'] = sanitize_text_field( $meta['target'] );
 		}
 
 		if ( isset( $meta['rel'] ) && ! empty( $meta['rel'] ) ) {
-			$item_data['menu-item-xfn'] = $meta['rel'];
+			$item_data['menu-item-xfn'] = sanitize_text_field( $meta['rel'] );
 		}
 
 		if ( isset( $meta['css_classes'] ) && is_array( $meta['css_classes'] ) ) {
-			$item_data['menu-item-classes'] = implode( ' ', $meta['css_classes'] );
+			$item_data['menu-item-classes'] = implode( ' ', array_map( 'sanitize_html_class', $meta['css_classes'] ) );
 		}
 
 		if ( isset( $meta['description'] ) && ! empty( $meta['description'] ) ) {
-			$item_data['menu-item-description'] = $meta['description'];
+			$item_data['menu-item-description'] = sanitize_textarea_field( $meta['description'] );
 		}
 
 		// Allow plugins to modify item data before creation.

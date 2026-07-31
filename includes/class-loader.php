@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace MenuPilot;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Loader
  *
@@ -31,21 +35,21 @@ class Loader {
 	/**
 	 * Autoload classes
 	 *
-	 * @param string $class The class name to load.
+	 * @param string $class_name The class name to load.
 	 * @return void
 	 */
-	public static function autoload( string $class ): void {
+	public static function autoload( string $class_name ): void {
 		// Only handle classes in our namespace.
-		if ( 0 !== strpos( $class, 'MenuPilot\\' ) ) {
+		if ( 0 !== strpos( $class_name, 'MenuPilot\\' ) ) {
 			return;
 		}
 
 		// Remove namespace from class name.
-		$class = str_replace( 'MenuPilot\\', '', $class );
+		$class_name = str_replace( 'MenuPilot\\', '', $class_name );
 
 		// Convert class name to file path (PascalCase -> kebab-case).
 		$file = MENUPILOT_PLUGIN_DIR . 'includes/class-' .
-			strtolower( str_replace( '_', '-', $class ) ) . '.php';
+			strtolower( str_replace( '_', '-', $class_name ) ) . '.php';
 
 		// Load the file if it exists.
 		if ( file_exists( $file ) ) {
@@ -55,7 +59,7 @@ class Loader {
 
 		// Check integrations directory.
 		$file = MENUPILOT_PLUGIN_DIR . 'includes/integrations/class-' .
-			strtolower( str_replace( '_', '-', $class ) ) . '.php';
+			strtolower( str_replace( '_', '-', $class_name ) ) . '.php';
 
 		if ( file_exists( $file ) ) {
 			require_once $file;
@@ -66,7 +70,7 @@ class Loader {
 		$categories = array( 'core', 'ecommerce', 'forms', 'others', 'community', 'membership' );
 		foreach ( $categories as $category ) {
 			$file = MENUPILOT_PLUGIN_DIR . 'includes/integrations/' . $category . '/class-' .
-				strtolower( str_replace( '_', '-', $class ) ) . '.php';
+				strtolower( str_replace( '_', '-', $class_name ) ) . '.php';
 			if ( file_exists( $file ) ) {
 				require_once $file;
 				return;

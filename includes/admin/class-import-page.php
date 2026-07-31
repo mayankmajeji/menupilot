@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace MenuPilot\Admin;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Import_Page
  *
