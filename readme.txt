@@ -1,10 +1,10 @@
 === MenuPilot – Preview-First Menu Import & Export ===
-Contributors: mayankmajeji
+Contributors: mayankmajeji, alkesh7
 Tags: menus, navigation, import export, migration
 Requires at least: 5.8
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.20
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -178,13 +178,24 @@ Go to **MenuPilot → History** to view all import and export actions. You can f
 2. Menu export screen
 3. Main Settings screen
 4. Import preview and mapping screen
-5. Backup & Restore section on Menus page
-6. History page
 
 == Changelog ==
 
+= 1.1.0 =
+* Security: sanitize imported menu item titles, URLs, and metadata before creating menu items, preventing stored markup from an untrusted export file from being saved unescaped
+* Security: imported plugin settings now pass through the same sanitization callback used by the Settings page instead of being saved directly
+* Hardened: added direct file access guards to several includes that were missing them
+* Confirmed compatibility with WordPress 7.0
+* Internal: resolved all WordPress Coding Standards warnings (no functional impact)
+
+= 1.0.14 - 1.0.20 =
+* Internal: WordPress Playground blueprint, CI/CD, and release tooling maintenance; no functional changes
+
 = 1.0.13 =
-*
+* Internal: version bump; no functional changes
+
+= 1.0.6 - 1.0.12 =
+* Internal: coding standards, PHPStan, and CI/CD maintenance; no functional changes
 
 = 1.0.5 =
 * Fixed: backup tab now correctly shows only backups for the selected menu (was showing all menus' backups combined)
@@ -216,8 +227,11 @@ Go to **MenuPilot → History** to view all import and export actions. You can f
 
 == Upgrade Notice ==
 
+= 1.1.0 =
+Security hardening for menu/settings import and confirmed WordPress 7.0 compatibility. Recommended update.
+
 = 1.0.13 =
-*
+Internal version bump; no functional changes.
 
 = 1.0.5 =
 Fixes the backup tab showing all menus' backups combined, misleading stats counts, and native browser confirm dialogs in the backup panel.

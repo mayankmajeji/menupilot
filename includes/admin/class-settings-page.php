@@ -471,7 +471,7 @@ class Settings_Page {
 							$icon_path    = MENUPILOT_PLUGIN_DIR . 'includes/admin/templates/icons/' . $icon_partial;
 							?>
 							<a class="mp-vtab <?php echo $current_tab === $tab_id ? 'is-active' : ''; ?>"
-								href="<?php echo esc_url( admin_url( 'admin.php?page=menupilot-settings&settings_tab=' . urlencode( $tab_id ) ) ); ?>">
+								href="<?php echo esc_url( admin_url( 'admin.php?page=menupilot-settings&settings_tab=' . rawurlencode( $tab_id ) ) ); ?>">
 								<span class="mp-vtab-icon">
 									<?php
 									if ( file_exists( $icon_path ) ) {

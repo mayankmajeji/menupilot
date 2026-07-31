@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace MenuPilot;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Menu_Exporter
  *
@@ -233,11 +237,11 @@ class Menu_Exporter {
 	 * Get slug for menu item object
 	 *
 	 * @param string $type Menu item type.
-	 * @param string $object Menu item object type.
+	 * @param string $object_type Menu item object type.
 	 * @param int    $object_id Menu item object ID.
 	 * @return string
 	 */
-	private function get_object_slug( string $type, string $object, int $object_id ): string {
+	private function get_object_slug( string $type, string $object_type, int $object_id ): string {
 		if ( 'custom' === $type ) {
 			return '';
 		}
@@ -248,7 +252,7 @@ class Menu_Exporter {
 		}
 
 		if ( 'taxonomy' === $type && $object_id > 0 ) {
-			$term = get_term( $object_id, $object );
+			$term = get_term( $object_id, $object_type );
 			return $term && ! is_wp_error( $term ) ? $term->slug : '';
 		}
 

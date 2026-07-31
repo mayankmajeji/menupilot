@@ -9,6 +9,10 @@ declare(strict_types=1);
 
 namespace MenuPilot;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Settings
  *
@@ -68,12 +72,12 @@ class Settings {
 	 * Get a specific option
 	 *
 	 * @param string $key Option key.
-	 * @param mixed  $default Default value if option not found.
+	 * @param mixed  $default_value Default value if option not found.
 	 * @return mixed
 	 */
-	public function get_option( string $key, $default = null ) {
+	public function get_option( string $key, $default_value = null ) {
 		$settings = $this->get_settings();
-		return $settings[ $key ] ?? $default;
+		return $settings[ $key ] ?? $default_value;
 	}
 
 	/**
