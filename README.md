@@ -10,7 +10,7 @@ MenuPilot is a focused menu import and export plugin designed to help you move *
 
 Unlike basic import tools, MenuPilot shows you exactly what will happen **before anything is imported**. You can review the menu structure, see which items match existing content, resolve missing items, and proceed only when everything is clear.
 
-This makes MenuPilot ideal for moving menus from **staging to production**, local development to live sites, or between similar environments — without overwriting existing menus or breaking links silently.
+This makes MenuPilot ideal for moving menus from **staging to production**, local development to live sites, or between similar environments, without overwriting existing menus or breaking links silently.
 
 ### What MenuPilot Does
 
